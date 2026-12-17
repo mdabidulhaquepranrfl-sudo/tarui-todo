@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Cloud,
   CloudOff,
+  Download,
   Flag,
   FolderKanban,
   Inbox,
@@ -37,6 +38,10 @@ interface SidebarProps {
   authStatus: AuthStatus
   syncStatus: SyncStatus
   isSyncing: boolean
+  availableUpdateVersion: string | null
+  isInstallingUpdate: boolean
+  updateProgressPct: number | null
+  onInstallUpdate: () => void
   onOpenStatusManager: () => void
   onOpenProjectManager: () => void
   onOpenMilestoneManager: () => void
@@ -54,6 +59,10 @@ export function Sidebar({
   authStatus,
   syncStatus,
   isSyncing,
+  availableUpdateVersion,
+  isInstallingUpdate,
+  updateProgressPct,
+  onInstallUpdate,
   onOpenStatusManager,
   onOpenProjectManager,
   onOpenMilestoneManager,
@@ -431,7 +440,25 @@ export function Sidebar({
         </div>
       </div>
 
-      <div className="mt-2 border-t border-border pt-2">
+      <div className="mt-2 space-y-1.5 border-t border-border pt-2">
+        {availableUpdateVersion && (
+          <button
+            type="button"
+            disabled={isInstallingUpdate}
+            onClick={onInstallUpdate}
+            className="flex w-full items-center justify-between rounded-md border border-primary/40 bg-primary/15 px-2.5 py-1.5 text-xs font-medium text-primary transition-colors hover:bg-primary/25 disabled:opacity-70"
+          >
+            <span className="flex items-center gap-1.5 truncate">
+              <Download className="h-3.5 w-3.5 shrink-0" />
+              <span className="truncate">
+                {isInstallingUpdate
+                  ? `Updating${updateProgressPct !== null ? ` ${updateProgressPct}%` : '...'}`
+                  : `Update v${availableUpdateVersion}`}
+              </span>
+            </span>
+          </button>
+        )}
+
         <div className="flex items-center gap-1">
           <button
             type="button"

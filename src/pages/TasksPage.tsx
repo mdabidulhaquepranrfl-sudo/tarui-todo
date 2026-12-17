@@ -10,6 +10,7 @@ import { Sidebar } from '@/features/tasks/Sidebar'
 import { StatusManagerModal } from '@/features/tasks/StatusManagerModal'
 import { TaskEditDialog } from '@/features/tasks/TaskEditDialog'
 import { TaskListView } from '@/features/tasks/TaskListView'
+import { useAppUpdater } from '@/hooks/useAppUpdater'
 import { useSyncStore } from '@/hooks/useSyncStore'
 import { getTodayIsoDate, useTaskStore } from '@/hooks/useTaskStore'
 import { cn } from '@/lib/utils'
@@ -60,6 +61,13 @@ export function TasksPage() {
     triggerSync,
     refreshStatus: refreshSyncStatus,
   } = useSyncStore(reloadData)
+
+  const {
+    availableVersion,
+    isInstalling: isInstallingUpdate,
+    progressPct: updateProgressPct,
+    installUpdate,
+  } = useAppUpdater()
 
   const [activeView, setActiveView] = useState<SidebarView>({ type: 'my-tasks' })
   const [viewMode, setViewMode] = useState<ViewMode>('kanban')
@@ -135,6 +143,10 @@ export function TasksPage() {
         authStatus={authStatus}
         syncStatus={syncStatus}
         isSyncing={isSyncing}
+        availableUpdateVersion={availableVersion}
+        isInstallingUpdate={isInstallingUpdate}
+        updateProgressPct={updateProgressPct}
+        onInstallUpdate={() => void installUpdate()}
         onOpenStatusManager={() => setStatusModalOpen(true)}
         onOpenProjectManager={() => setProjectModalOpen(true)}
         onOpenMilestoneManager={() => setMilestoneModalOpen(true)}
