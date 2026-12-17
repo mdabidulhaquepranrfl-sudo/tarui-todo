@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="128" y1="96" x2="896" y2="928" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#19202e"/>
+      <stop offset="100%" stop-color="#0d1017"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="256" y1="240" x2="780" y2="780" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8b94ff"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="url(#bg)"/>
+  <rect x="32" y="32" width="960" height="960" rx="220" stroke="#ffffff" stroke-opacity="0.09" stroke-width="10"/>
+  <!-- Minimalist Kanban columns + checkmark -->
+  <rect x="236" y="276" width="132" height="472" rx="44" fill="#232b3d"/>
+  <rect x="446" y="276" width="132" height="320" rx="44" fill="#232b3d"/>
+  <rect x="656" y="276" width="132" height="216" rx="44" fill="url(#accent)" fill-opacity="0.28"/>
+  <path d="M292 544L448 696L764 364" stroke="url(#accent)" stroke-width="84" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M292 544L448 696L764 364" stroke="#eef2ff" stroke-opacity="0.92" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
